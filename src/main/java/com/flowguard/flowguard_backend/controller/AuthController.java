@@ -1,5 +1,7 @@
 package com.flowguard.flowguard_backend.controller;
 
+import com.flowguard.flowguard_backend.dto.LoginRequest;
+import com.flowguard.flowguard_backend.dto.LoginResponse;
 import com.flowguard.flowguard_backend.dto.RegisterRequest;
 import com.flowguard.flowguard_backend.dto.RegisterResponse;
 import com.flowguard.flowguard_backend.service.UserService;
@@ -19,5 +21,8 @@ public class AuthController {
     public RegisterResponse register(@RequestBody RegisterRequest request){
         return service.RegisterUser(request);
     }
+    @PostMapping("/login")
+    public LoginResponse login(@RequestBody LoginRequest request){
+        return service.LoginUser(request);    }
 
 }

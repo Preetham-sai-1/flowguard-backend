@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.Optional;
 
 @Service
 public class UserService {
@@ -42,5 +43,21 @@ public class UserService {
             response.setName(savedUser.getName());
             response.setMessage("Account registered successfully");
             return response;
+    }
+    public LoginResponse LoginUser(LoginRequest request){
+        Optional<User> optionalUser=userRepository.findByEmail(request.getEmail());
+        User user=optionalUser.orElseThrow(
+                () -> new RuntimeException("Invalid email or password")
+        );
+        boolean passwordMatches=passwordEncoder.matches(request.getPassword(),user.getPassword());
+        if(!passwordMatches){
+            throw new RuntimeException("Invalid email or password");
+        }
+        LoginResponse response=new LoginResponse();
+        response.setId(user.getId());
+        response.setName(user.getName());
+        response.setEmail(user.getEmail());
+        response.setMessage("Login Successful");
+        return response;
     }
 }
